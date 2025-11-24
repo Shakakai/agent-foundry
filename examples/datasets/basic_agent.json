@@ -1,0 +1,228 @@
+{
+  "training": [
+    {
+      "input": {
+        "query": "What is 5 + 3?"
+      },
+      "expected_output": {
+        "answer": 8,
+        "explanation": "Added 5 and 3 to get 8",
+        "steps": ["Used add(5, 3)", "Result is 8"]
+      },
+      "keywords": ["8"]
+    },
+    {
+      "input": {
+        "query": "Calculate 12 - 4"
+      },
+      "expected_output": {
+        "answer": 8,
+        "explanation": "Subtracted 4 from 12 to get 8",
+        "steps": ["Used subtract(12, 4)", "Result is 8"]
+      },
+      "keywords": ["8"]
+    },
+    {
+      "input": {
+        "query": "What is 7 times 6?"
+      },
+      "expected_output": {
+        "answer": 42,
+        "explanation": "Multiplied 7 by 6 to get 42",
+        "steps": ["Used multiply(7, 6)", "Result is 42"]
+      },
+      "keywords": ["42"]
+    },
+    {
+      "input": {
+        "query": "Divide 20 by 4"
+      },
+      "expected_output": {
+        "answer": 5,
+        "explanation": "Divided 20 by 4 to get 5",
+        "steps": ["Used divide(20, 4)", "Result is 5"]
+      },
+      "keywords": ["5"]
+    },
+    {
+      "input": {
+        "query": "What is 2 to the power of 5?"
+      },
+      "expected_output": {
+        "answer": 32,
+        "explanation": "Raised 2 to the power of 5 to get 32",
+        "steps": ["Used power(2, 5)", "Result is 32"]
+      },
+      "keywords": ["32"]
+    },
+    {
+      "input": {
+        "query": "Add 15 and 27"
+      },
+      "expected_output": {
+        "answer": 42,
+        "explanation": "Added 15 and 27 to get 42",
+        "steps": ["Used add(15, 27)", "Result is 42"]
+      },
+      "keywords": ["42"]
+    },
+    {
+      "input": {
+        "query": "Subtract 8 from 25"
+      },
+      "expected_output": {
+        "answer": 17,
+        "explanation": "Subtracted 8 from 25 to get 17",
+        "steps": ["Used subtract(25, 8)", "Result is 17"]
+      },
+      "keywords": ["17"]
+    },
+    {
+      "input": {
+        "query": "Multiply 9 by 3"
+      },
+      "expected_output": {
+        "answer": 27,
+        "explanation": "Multiplied 9 by 3 to get 27",
+        "steps": ["Used multiply(9, 3)", "Result is 27"]
+      },
+      "keywords": ["27"]
+    },
+    {
+      "input": {
+        "query": "What is 100 divided by 5?"
+      },
+      "expected_output": {
+        "answer": 20,
+        "explanation": "Divided 100 by 5 to get 20",
+        "steps": ["Used divide(100, 5)", "Result is 20"]
+      },
+      "keywords": ["20"]
+    },
+    {
+      "input": {
+        "query": "Calculate 3 raised to the power of 4"
+      },
+      "expected_output": {
+        "answer": 81,
+        "explanation": "Raised 3 to the power of 4 to get 81",
+        "steps": ["Used power(3, 4)", "Result is 81"]
+      },
+      "keywords": ["81"]
+    }
+  ],
+  "validation": [
+    {
+      "input": {
+        "query": "What is 14 + 8?"
+      },
+      "expected_output": {
+        "answer": 22,
+        "explanation": "Added 14 and 8 to get 22",
+        "steps": ["Used add(14, 8)", "Result is 22"]
+      },
+      "keywords": ["22"]
+    },
+    {
+      "input": {
+        "query": "Calculate 50 - 17"
+      },
+      "expected_output": {
+        "answer": 33,
+        "explanation": "Subtracted 17 from 50 to get 33",
+        "steps": ["Used subtract(50, 17)", "Result is 33"]
+      },
+      "keywords": ["33"]
+    },
+    {
+      "input": {
+        "query": "What is 8 times 7?"
+      },
+      "expected_output": {
+        "answer": 56,
+        "explanation": "Multiplied 8 by 7 to get 56",
+        "steps": ["Used multiply(8, 7)", "Result is 56"]
+      },
+      "keywords": ["56"]
+    },
+    {
+      "input": {
+        "query": "Divide 45 by 9"
+      },
+      "expected_output": {
+        "answer": 5,
+        "explanation": "Divided 45 by 9 to get 5",
+        "steps": ["Used divide(45, 9)", "Result is 5"]
+      },
+      "keywords": ["5"]
+    },
+    {
+      "input": {
+        "query": "What is 5 to the power of 3?"
+      },
+      "expected_output": {
+        "answer": 125,
+        "explanation": "Raised 5 to the power of 3 to get 125",
+        "steps": ["Used power(5, 3)", "Result is 125"]
+      },
+      "keywords": ["125"]
+    }
+  ],
+  "test": [
+    {
+      "input": {
+        "query": "What is 25 + 18?"
+      },
+      "expected_output": {
+        "answer": 43,
+        "explanation": "Added 25 and 18 to get 43",
+        "steps": ["Used add(25, 18)", "Result is 43"]
+      },
+      "keywords": ["43"]
+    },
+    {
+      "input": {
+        "query": "Calculate 60 - 23"
+      },
+      "expected_output": {
+        "answer": 37,
+        "explanation": "Subtracted 23 from 60 to get 37",
+        "steps": ["Used subtract(60, 23)", "Result is 37"]
+      },
+      "keywords": ["37"]
+    },
+    {
+      "input": {
+        "query": "What is 11 times 4?"
+      },
+      "expected_output": {
+        "answer": 44,
+        "explanation": "Multiplied 11 by 4 to get 44",
+        "steps": ["Used multiply(11, 4)", "Result is 44"]
+      },
+      "keywords": ["44"]
+    },
+    {
+      "input": {
+        "query": "Divide 72 by 8"
+      },
+      "expected_output": {
+        "answer": 9,
+        "explanation": "Divided 72 by 8 to get 9",
+        "steps": ["Used divide(72, 8)", "Result is 9"]
+      },
+      "keywords": ["9"]
+    },
+    {
+      "input": {
+        "query": "What is 4 to the power of 2?"
+      },
+      "expected_output": {
+        "answer": 16,
+        "explanation": "Raised 4 to the power of 2 to get 16",
+        "steps": ["Used power(4, 2)", "Result is 16"]
+      },
+      "keywords": ["16"]
+    }
+  ]
+}

@@ -1,0 +1,591 @@
+{
+  "training": [
+    {
+      "input": {
+        "code": "def calculate_average(numbers):\n    return sum(numbers) / len(numbers)",
+        "language": "python",
+        "review_focus": "error handling"
+      },
+      "expected_output": {
+        "overall_assessment": "Function lacks error handling for edge cases",
+        "issues": [
+          {
+            "severity": "high",
+            "description": "No handling for empty list - will raise ZeroDivisionError",
+            "line": "2"
+          },
+          {
+            "severity": "medium",
+            "description": "No type hints for parameters and return value",
+            "line": "1"
+          }
+        ],
+        "suggestions": [
+          "Add check for empty list",
+          "Add type hints",
+          "Consider returning None or raising ValueError for empty input"
+        ],
+        "strengths": [
+          "Clear function name",
+          "Simple and concise implementation"
+        ],
+        "quality_score": 5
+      },
+      "keywords": ["error", "empty", "zero", "validation"]
+    },
+    {
+      "input": {
+        "code": "def process_data(data):\n    for item in data:\n        if item > 10:\n            if item < 100:\n                if item % 2 == 0:\n                    print(item)",
+        "language": "python",
+        "review_focus": "complexity"
+      },
+      "expected_output": {
+        "overall_assessment": "Function has excessive nesting and complexity issues",
+        "issues": [
+          {
+            "severity": "medium",
+            "description": "Deep nesting makes code hard to read and maintain",
+            "line": "2-6"
+          },
+          {
+            "severity": "low",
+            "description": "Using print instead of returning or yielding values",
+            "line": "6"
+          }
+        ],
+        "suggestions": [
+          "Extract nested conditions into a single compound condition",
+          "Consider using a generator or list comprehension",
+          "Return or yield values instead of printing"
+        ],
+        "strengths": [
+          "Functional logic is clear despite nesting"
+        ],
+        "quality_score": 4
+      },
+      "keywords": ["nesting", "refactor", "complexity"]
+    },
+    {
+      "input": {
+        "code": "def get_user(id):\n    query = \"SELECT * FROM users WHERE id = \" + id\n    return execute(query)",
+        "language": "python",
+        "review_focus": "security"
+      },
+      "expected_output": {
+        "overall_assessment": "Critical security vulnerability - SQL injection risk",
+        "issues": [
+          {
+            "severity": "critical",
+            "description": "SQL injection vulnerability from string concatenation",
+            "line": "2"
+          },
+          {
+            "severity": "medium",
+            "description": "No input validation for id parameter",
+            "line": "1"
+          }
+        ],
+        "suggestions": [
+          "Use parameterized queries or prepared statements",
+          "Add input validation and sanitization",
+          "Consider using an ORM for safer database operations"
+        ],
+        "strengths": [],
+        "quality_score": 2
+      },
+      "keywords": ["sql", "injection", "security", "parameterized"]
+    },
+    {
+      "input": {
+        "code": "def fetch_data():\n    result = None\n    try:\n        result = api_call()\n    except:\n        pass\n    return result",
+        "language": "python",
+        "review_focus": null
+      },
+      "expected_output": {
+        "overall_assessment": "Poor error handling practices",
+        "issues": [
+          {
+            "severity": "high",
+            "description": "Bare except clause catches all exceptions including system exits",
+            "line": "5"
+          },
+          {
+            "severity": "medium",
+            "description": "Silent exception handling with pass - errors are hidden",
+            "line": "6"
+          }
+        ],
+        "suggestions": [
+          "Catch specific exceptions",
+          "Log errors instead of silently ignoring them",
+          "Consider re-raising or returning error information"
+        ],
+        "strengths": [
+          "Function has a clear return value"
+        ],
+        "quality_score": 3
+      },
+      "keywords": ["bare", "except", "error", "handling"]
+    },
+    {
+      "input": {
+        "code": "def process(data, flag, option, mode, config, settings, params):\n    return data + flag + option",
+        "language": "python",
+        "review_focus": "best practices"
+      },
+      "expected_output": {
+        "overall_assessment": "Function signature has too many parameters",
+        "issues": [
+          {
+            "severity": "medium",
+            "description": "Too many parameters (7) makes function hard to call",
+            "line": "1"
+          },
+          {
+            "severity": "low",
+            "description": "Several parameters are unused",
+            "line": "1"
+          }
+        ],
+        "suggestions": [
+          "Consolidate config, settings, and params into a single configuration object",
+          "Remove unused parameters",
+          "Consider using a dataclass or dictionary for configuration"
+        ],
+        "strengths": [],
+        "quality_score": 4
+      },
+      "keywords": ["parameters", "config", "refactor"]
+    },
+    {
+      "input": {
+        "code": "class myClass:\n    def do_Something(self):\n        pass",
+        "language": "python",
+        "review_focus": "style"
+      },
+      "expected_output": {
+        "overall_assessment": "Naming convention violations",
+        "issues": [
+          {
+            "severity": "medium",
+            "description": "Class name should use PascalCase (MyClass), not camelCase",
+            "line": "1"
+          },
+          {
+            "severity": "medium",
+            "description": "Method name should use snake_case (do_something), not camelCase",
+            "line": "2"
+          }
+        ],
+        "suggestions": [
+          "Rename class to MyClass",
+          "Rename method to do_something",
+          "Follow PEP 8 naming conventions"
+        ],
+        "strengths": [],
+        "quality_score": 5
+      },
+      "keywords": ["naming", "convention", "snake_case", "PascalCase"]
+    },
+    {
+      "input": {
+        "code": "import pickle\ndef load_data(filename):\n    with open(filename, 'rb') as f:\n        return pickle.load(f)",
+        "language": "python",
+        "review_focus": "security"
+      },
+      "expected_output": {
+        "overall_assessment": "Security concern with pickle deserialization",
+        "issues": [
+          {
+            "severity": "high",
+            "description": "Unsafe deserialization with pickle can execute arbitrary code",
+            "line": "4"
+          },
+          {
+            "severity": "medium",
+            "description": "No validation of input file",
+            "line": "2"
+          }
+        ],
+        "suggestions": [
+          "Use safer formats like JSON or YAML",
+          "If pickle is necessary, validate and trust source",
+          "Add error handling for file operations"
+        ],
+        "strengths": [
+          "Properly uses context manager for file handling"
+        ],
+        "quality_score": 4
+      },
+      "keywords": ["pickle", "security", "deserialization"]
+    },
+    {
+      "input": {
+        "code": "def process(list=[]):\n    list.append(1)\n    return list",
+        "language": "python",
+        "review_focus": "best practices"
+      },
+      "expected_output": {
+        "overall_assessment": "Classic Python gotcha - mutable default argument",
+        "issues": [
+          {
+            "severity": "high",
+            "description": "Mutable default argument will persist across function calls",
+            "line": "1"
+          }
+        ],
+        "suggestions": [
+          "Use None as default and create list inside function",
+          "Change to: def process(list=None): list = list if list is not None else []"
+        ],
+        "strengths": [],
+        "quality_score": 3
+      },
+      "keywords": ["mutable", "default", "argument"]
+    },
+    {
+      "input": {
+        "code": "password = 'hardcoded123'\ndb_connect(password)",
+        "language": "python",
+        "review_focus": "security"
+      },
+      "expected_output": {
+        "overall_assessment": "Critical security issue - hardcoded credentials",
+        "issues": [
+          {
+            "severity": "critical",
+            "description": "Hardcoded password in source code",
+            "line": "1"
+          }
+        ],
+        "suggestions": [
+          "Store credentials in environment variables",
+          "Use a secrets management service",
+          "Never commit passwords to version control"
+        ],
+        "strengths": [],
+        "quality_score": 1
+      },
+      "keywords": ["hardcoded", "secret", "environment", "security"]
+    },
+    {
+      "input": {
+        "code": "def compute():\n    x = get_data()\n    y = x + 1\n    z = y * 2\n    return z",
+        "language": "python",
+        "review_focus": null
+      },
+      "expected_output": {
+        "overall_assessment": "Missing documentation and type hints",
+        "issues": [
+          {
+            "severity": "medium",
+            "description": "No docstring explaining function purpose",
+            "line": "1"
+          },
+          {
+            "severity": "medium",
+            "description": "No type hints for return value",
+            "line": "1"
+          }
+        ],
+        "suggestions": [
+          "Add docstring describing function behavior",
+          "Add type hints",
+          "Consider more descriptive variable names"
+        ],
+        "strengths": [
+          "Clear computation flow",
+          "Each step on separate line for clarity"
+        ],
+        "quality_score": 6
+      },
+      "keywords": ["docstring", "documentation", "type", "hints"]
+    }
+  ],
+  "validation": [
+    {
+      "input": {
+        "code": "def divide(a, b):\n    return a / b",
+        "language": "python",
+        "review_focus": "error handling"
+      },
+      "expected_output": {
+        "overall_assessment": "Missing zero division error handling",
+        "issues": [
+          {
+            "severity": "high",
+            "description": "No check for division by zero",
+            "line": "2"
+          }
+        ],
+        "suggestions": [
+          "Add check for b == 0",
+          "Raise ValueError with descriptive message",
+          "Add type hints"
+        ],
+        "strengths": [
+          "Simple and clear function"
+        ],
+        "quality_score": 4
+      },
+      "keywords": ["division", "zero", "error"]
+    },
+    {
+      "input": {
+        "code": "subprocess.call(user_input, shell=True)",
+        "language": "python",
+        "review_focus": "security"
+      },
+      "expected_output": {
+        "overall_assessment": "Critical command injection vulnerability",
+        "issues": [
+          {
+            "severity": "critical",
+            "description": "Using shell=True with user input allows command injection",
+            "line": "1"
+          }
+        ],
+        "suggestions": [
+          "Never use shell=True with user input",
+          "Pass command as list of arguments",
+          "Sanitize and validate all user input"
+        ],
+        "strengths": [],
+        "quality_score": 1
+      },
+      "keywords": ["shell", "injection", "security"]
+    },
+    {
+      "input": {
+        "code": "def search(items):\n    for i in items:\n        for j in items:\n            if i == j:\n                return i",
+        "language": "python",
+        "review_focus": "performance"
+      },
+      "expected_output": {
+        "overall_assessment": "Inefficient algorithm with nested loops",
+        "issues": [
+          {
+            "severity": "medium",
+            "description": "O(n²) complexity from nested loops",
+            "line": "2-5"
+          },
+          {
+            "severity": "low",
+            "description": "Logic always returns first item (i always equals itself)",
+            "line": "4"
+          }
+        ],
+        "suggestions": [
+          "Clarify the intended logic",
+          "Use set operations for better performance",
+          "Consider using built-in functions"
+        ],
+        "strengths": [],
+        "quality_score": 3
+      },
+      "keywords": ["performance", "complexity", "inefficient"]
+    },
+    {
+      "input": {
+        "code": "password = input('Enter password: ')\nif password == 'admin123':\n    grant_access()",
+        "language": "python",
+        "review_focus": "security"
+      },
+      "expected_output": {
+        "overall_assessment": "Severe security vulnerabilities",
+        "issues": [
+          {
+            "severity": "critical",
+            "description": "Hardcoded password in source code",
+            "line": "2"
+          },
+          {
+            "severity": "high",
+            "description": "Plain text password comparison",
+            "line": "2"
+          }
+        ],
+        "suggestions": [
+          "Use proper authentication system",
+          "Hash and salt passwords",
+          "Store credentials securely"
+        ],
+        "strengths": [],
+        "quality_score": 1
+      },
+      "keywords": ["hardcoded", "password", "security"]
+    },
+    {
+      "input": {
+        "code": "def getData():\n    pass\n\nclass user_account:\n    pass",
+        "language": "python",
+        "review_focus": "style"
+      },
+      "expected_output": {
+        "overall_assessment": "Multiple naming convention violations",
+        "issues": [
+          {
+            "severity": "medium",
+            "description": "Function name should be snake_case (get_data)",
+            "line": "1"
+          },
+          {
+            "severity": "medium",
+            "description": "Class name should be PascalCase (UserAccount)",
+            "line": "4"
+          }
+        ],
+        "suggestions": [
+          "Follow PEP 8 naming conventions",
+          "Rename function to get_data",
+          "Rename class to UserAccount"
+        ],
+        "strengths": [],
+        "quality_score": 5
+      },
+      "keywords": ["naming", "convention", "camelCase"]
+    }
+  ],
+  "test": [
+    {
+      "input": {
+        "code": "def process_input(data):\n    eval(data)",
+        "language": "python",
+        "review_focus": "security"
+      },
+      "expected_output": {
+        "overall_assessment": "Extremely dangerous use of eval",
+        "issues": [
+          {
+            "severity": "critical",
+            "description": "eval() can execute arbitrary code",
+            "line": "2"
+          }
+        ],
+        "suggestions": [
+          "Never use eval() with user input",
+          "Use ast.literal_eval() for safe evaluation of literals",
+          "Use JSON parsing for structured data"
+        ],
+        "strengths": [],
+        "quality_score": 1
+      },
+      "keywords": ["eval", "security", "dangerous"]
+    },
+    {
+      "input": {
+        "code": "def func():\n    global x\n    x = 10",
+        "language": "python",
+        "review_focus": "best practices"
+      },
+      "expected_output": {
+        "overall_assessment": "Avoid using global variables",
+        "issues": [
+          {
+            "severity": "medium",
+            "description": "Using global variables makes code harder to test and maintain",
+            "line": "2"
+          }
+        ],
+        "suggestions": [
+          "Return value instead of modifying global",
+          "Pass value as parameter if needed across functions",
+          "Use class attributes if state is needed"
+        ],
+        "strengths": [],
+        "quality_score": 4
+      },
+      "keywords": ["global", "variable", "scope"]
+    },
+    {
+      "input": {
+        "code": "try:\n    risky_operation()\nexcept Exception as e:\n    print(e)",
+        "language": "python",
+        "review_focus": "error handling"
+      },
+      "expected_output": {
+        "overall_assessment": "Overly broad exception handling",
+        "issues": [
+          {
+            "severity": "medium",
+            "description": "Catching generic Exception is too broad",
+            "line": "3"
+          },
+          {
+            "severity": "medium",
+            "description": "Only printing error, should log properly",
+            "line": "4"
+          }
+        ],
+        "suggestions": [
+          "Catch specific exceptions",
+          "Use logging module instead of print",
+          "Consider whether to re-raise or handle gracefully"
+        ],
+        "strengths": [
+          "At least captures exception object"
+        ],
+        "quality_score": 5
+      },
+      "keywords": ["exception", "logging", "specific"]
+    },
+    {
+      "input": {
+        "code": "def calculate(nums):\n    total = 0\n    for i in range(len(nums)):\n        total += nums[i]\n    return total",
+        "language": "python",
+        "review_focus": "best practices"
+      },
+      "expected_output": {
+        "overall_assessment": "Can be simplified with Pythonic approaches",
+        "issues": [
+          {
+            "severity": "low",
+            "description": "Unnecessary manual iteration",
+            "line": "3-4"
+          }
+        ],
+        "suggestions": [
+          "Use built-in sum() function",
+          "If iteration needed, iterate directly: for num in nums",
+          "More Pythonic: return sum(nums)"
+        ],
+        "strengths": [
+          "Clear logic",
+          "Correct implementation"
+        ],
+        "quality_score": 6
+      },
+      "keywords": ["pythonic", "sum", "simplify"]
+    },
+    {
+      "input": {
+        "code": "import os\nos.system('rm -rf ' + user_path)",
+        "language": "python",
+        "review_focus": "security"
+      },
+      "expected_output": {
+        "overall_assessment": "Critical security vulnerability",
+        "issues": [
+          {
+            "severity": "critical",
+            "description": "Command injection vulnerability with os.system",
+            "line": "2"
+          },
+          {
+            "severity": "high",
+            "description": "Dangerous rm -rf command with user input",
+            "line": "2"
+          }
+        ],
+        "suggestions": [
+          "Use pathlib or shutil for file operations",
+          "Never concatenate user input into shell commands",
+          "Validate and sanitize all paths"
+        ],
+        "strengths": [],
+        "quality_score": 1
+      },
+      "keywords": ["command", "injection", "os.system"]
+    }
+  ]
+}

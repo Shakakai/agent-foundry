@@ -1,0 +1,423 @@
+{
+  "training": [
+    {
+      "input": {
+        "query": "Calculate the mean, median, and standard deviation of this dataset: [10, 15, 20, 25, 30, 35, 40]",
+        "dataset_context": "Sample numeric dataset for basic statistical analysis"
+      },
+      "expected_output": {
+        "insights": [
+          "The dataset shows a uniform distribution with consistent intervals of 5",
+          "Mean is 25, which equals the median, indicating a symmetric distribution",
+          "Standard deviation is approximately 10.6, showing moderate spread around the mean"
+        ],
+        "methodology": "Calculated central tendency measures (mean and median) and dispersion measure (standard deviation) using standard statistical formulas",
+        "recommendations": [
+          "The symmetric distribution suggests data is well-balanced",
+          "Moderate spread indicates reasonable variability in the dataset"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["mean", "median", "standard deviation", "25"]
+    },
+    {
+      "input": {
+        "query": "Analyze the trend in this sales data: [100, 120, 140, 135, 160, 175]",
+        "dataset_context": "Monthly sales figures over 6 months"
+      },
+      "expected_output": {
+        "insights": [
+          "Overall upward trend with 75% growth from first to last month",
+          "One month (month 4) shows a slight decline, but trend recovers",
+          "Average monthly growth rate is approximately 15%"
+        ],
+        "methodology": "Performed trend analysis by comparing period-over-period changes and calculating overall growth percentage",
+        "recommendations": [
+          "Sales trajectory is positive and should continue",
+          "Investigate month 4 decline to prevent future dips",
+          "Consider scaling operations to support continued growth"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["increasing", "trend", "growth", "upward"]
+    },
+    {
+      "input": {
+        "query": "Identify outliers in this dataset using 2 standard deviations: [50, 52, 51, 49, 53, 150, 48]",
+        "dataset_context": "Test scores from a class"
+      },
+      "expected_output": {
+        "insights": [
+          "Value 150 is a significant outlier, more than 2 standard deviations from the mean",
+          "Other values cluster tightly around 50 with minimal variation",
+          "The outlier represents approximately 3x the typical value range"
+        ],
+        "methodology": "Calculated mean and standard deviation, then identified values beyond 2 standard deviations as outliers",
+        "recommendations": [
+          "Investigate the 150 value for data entry errors or exceptional circumstances",
+          "Consider separate analysis with and without the outlier",
+          "If the outlier is valid, understand what makes it exceptional"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["outlier", "150", "anomaly", "deviation"]
+    },
+    {
+      "input": {
+        "query": "Compare these two periods - Period 1: [100, 110, 105] and Period 2: [120, 130, 125]. What's the percentage change?",
+        "dataset_context": "Quarterly performance metrics"
+      },
+      "expected_output": {
+        "insights": [
+          "Period 2 shows approximately 18% increase over Period 1",
+          "Both periods show similar internal patterns (high-low-middle)",
+          "Improvement is consistent across all data points"
+        ],
+        "methodology": "Calculated average values for each period and computed percentage change between period means",
+        "recommendations": [
+          "The 18% growth is substantial and indicates positive performance",
+          "Similar patterns suggest operational consistency",
+          "Continue current strategies that led to this improvement"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["increase", "percentage", "growth", "18"]
+    },
+    {
+      "input": {
+        "query": "Calculate the correlation between dataset A: [1, 2, 3, 4, 5] and dataset B: [2, 4, 6, 8, 10]",
+        "dataset_context": "Two related metrics for correlation analysis"
+      },
+      "expected_output": {
+        "insights": [
+          "Perfect positive correlation of 1.0 between datasets A and B",
+          "Dataset B values are exactly 2x dataset A values",
+          "Linear relationship is extremely strong and predictable"
+        ],
+        "methodology": "Calculated Pearson correlation coefficient to measure linear relationship strength",
+        "recommendations": [
+          "Dataset B can be perfectly predicted from dataset A",
+          "Consider if both metrics are necessary or if one is redundant",
+          "This relationship can be leveraged for forecasting"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["correlation", "positive", "strong", "1.0"]
+    },
+    {
+      "input": {
+        "query": "Segment this data into 3 equal groups and analyze each: [10, 15, 20, 25, 30, 35, 40, 45, 50]",
+        "dataset_context": "Customer data to be analyzed by segments"
+      },
+      "expected_output": {
+        "insights": [
+          "Segment 1 (10-20) has mean of 15, representing the lower tier",
+          "Segment 2 (25-35) has mean of 30, representing the middle tier",
+          "Segment 3 (40-50) has mean of 45, representing the upper tier"
+        ],
+        "methodology": "Divided dataset into three equal-sized segments and calculated mean for each group",
+        "recommendations": [
+          "Clear three-tier structure suggests natural customer segments",
+          "Each segment shows consistent internal values",
+          "Tailor strategies differently for each tier"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["segment", "groups", "partition", "mean"]
+    },
+    {
+      "input": {
+        "query": "What insights can you provide about a dataset with mean=100 and high standard deviation of 50?",
+        "dataset_context": "Statistical summary of customer spending"
+      },
+      "expected_output": {
+        "insights": [
+          "High standard deviation (50% of mean) indicates significant variability",
+          "Data points are widely spread across the range",
+          "Customer spending patterns are highly inconsistent"
+        ],
+        "methodology": "Analyzed the relationship between mean and standard deviation to assess data dispersion",
+        "recommendations": [
+          "Segment customers by spending patterns for targeted strategies",
+          "High variability suggests diverse customer base",
+          "Consider factors driving the large spread in spending"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["variability", "spread", "variance", "inconsistent"]
+    },
+    {
+      "input": {
+        "query": "Analyze customer satisfaction scores: [5, 5, 4, 5, 3, 5, 4, 5, 5, 2]. What's the overall sentiment?",
+        "dataset_context": "Customer satisfaction ratings on 1-5 scale"
+      },
+      "expected_output": {
+        "insights": [
+          "Average satisfaction is 4.3 out of 5, indicating mostly positive sentiment",
+          "60% of scores are the maximum (5), showing strong satisfaction",
+          "One concerning low score (2) should be investigated",
+          "No scores of 1, suggesting baseline satisfaction level"
+        ],
+        "methodology": "Calculated mean, identified score distribution, and assessed sentiment based on scale interpretation",
+        "recommendations": [
+          "Overall sentiment is positive with room for improvement",
+          "Address the factors behind the single 2 score",
+          "Focus on converting 3-4 ratings to 5s"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["positive", "satisfaction", "high", "4"]
+    },
+    {
+      "input": {
+        "query": "Compare Q1 revenue [50000, 52000, 51000] with Q2 revenue [48000, 49000, 47000]. Is this concerning?",
+        "dataset_context": "Quarterly revenue comparison"
+      },
+      "expected_output": {
+        "insights": [
+          "Q2 shows approximately 6% decline compared to Q1",
+          "Decline is consistent across all three months of Q2",
+          "This represents a negative trend that requires attention"
+        ],
+        "methodology": "Calculated quarterly averages and percentage change between periods",
+        "recommendations": [
+          "Yes, this is concerning - investigate causes of the decline",
+          "Analyze market conditions and competitive factors",
+          "Develop action plan to reverse the downward trend"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["decline", "decrease", "concerning", "down"]
+    },
+    {
+      "input": {
+        "query": "What statistical test would you recommend for comparing two groups of 30 samples each?",
+        "dataset_context": "A/B test with 30 samples per variant"
+      },
+      "expected_output": {
+        "insights": [
+          "With 30 samples per group, sample size is adequate for parametric testing",
+          "Independent samples t-test is appropriate for comparing means",
+          "Should verify normality assumption before applying t-test"
+        ],
+        "methodology": "Assessed sample size adequacy and identified appropriate statistical test based on comparison goals",
+        "recommendations": [
+          "Use independent samples t-test to compare group means",
+          "Check normality with Shapiro-Wilk test first",
+          "If non-normal, consider Mann-Whitney U test as alternative",
+          "Set significance level (typically α=0.05) before testing"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["t-test", "hypothesis", "compare", "statistical"]
+    }
+  ],
+  "validation": [
+    {
+      "input": {
+        "query": "Find the range and variance for: [20, 25, 22, 28, 24, 26]",
+        "dataset_context": "Daily temperature readings"
+      },
+      "expected_output": {
+        "insights": [
+          "Range is 8 (from 20 to 28), showing moderate spread",
+          "Variance is approximately 7.3, indicating low to moderate variability"
+        ],
+        "methodology": "Calculated range as max-min and variance using standard deviation squared",
+        "recommendations": [
+          "Data shows relatively stable values with small fluctuations"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["range", "variance", "8", "spread"]
+    },
+    {
+      "input": {
+        "query": "Is there a correlation between hours studied [2, 4, 6, 8] and test scores [60, 70, 80, 90]?",
+        "dataset_context": "Student study habits and performance"
+      },
+      "expected_output": {
+        "insights": [
+          "Perfect positive correlation exists between study hours and test scores",
+          "Each additional 2 hours of study correlates with 10 point score increase",
+          "The relationship is linear and highly predictable"
+        ],
+        "methodology": "Calculated correlation coefficient and analyzed the linear relationship pattern",
+        "recommendations": [
+          "Encourage students to increase study time",
+          "The relationship suggests study time is a strong predictor of performance",
+          "Set study hour benchmarks based on desired score targets"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["correlation", "positive", "strong", "relationship"]
+    },
+    {
+      "input": {
+        "query": "Analyze monthly users: [1000, 1100, 1050, 1200, 1250]. What's the trend?",
+        "dataset_context": "User growth over 5 months"
+      },
+      "expected_output": {
+        "insights": [
+          "Overall growing trend with 25% increase from start to end",
+          "One month shows temporary decline but recovers",
+          "Average growth rate is approximately 6.25% per month"
+        ],
+        "methodology": "Analyzed month-over-month changes and calculated overall growth trajectory",
+        "recommendations": [
+          "Growth trend is positive and sustainable",
+          "Monitor for causes of month 3 dip to prevent recurrence",
+          "Project continued growth if trend maintains"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["growing", "increasing", "trend", "positive"]
+    },
+    {
+      "input": {
+        "query": "Which dataset has more variability: A=[10,10,10,10] or B=[5,10,15,20]?",
+        "dataset_context": "Comparing two datasets for variability"
+      },
+      "expected_output": {
+        "insights": [
+          "Dataset A has zero variability (all values identical)",
+          "Dataset B has significant variability with standard deviation ~6.1",
+          "Dataset B's range spans 15 points vs 0 for Dataset A"
+        ],
+        "methodology": "Compared standard deviations and ranges of both datasets",
+        "recommendations": [
+          "Dataset B clearly has more variability",
+          "Dataset A represents complete consistency",
+          "Choose dataset type based on need for stability vs diversity"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["variability", "B", "spread", "variance"]
+    },
+    {
+      "input": {
+        "query": "Calculate the median of: [15, 22, 18, 30, 25, 19, 28]",
+        "dataset_context": "Finding central tendency"
+      },
+      "expected_output": {
+        "insights": [
+          "The median value is 22 after sorting the dataset",
+          "Median represents the middle value in the ordered dataset",
+          "Mean is approximately 22.4, very close to median"
+        ],
+        "methodology": "Sorted values and identified middle value for median calculation",
+        "recommendations": [
+          "Close mean and median values suggest roughly symmetric distribution",
+          "Median of 22 is representative of typical values"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["median", "22", "middle"]
+    }
+  ],
+  "test": [
+    {
+      "input": {
+        "query": "Analyze conversion rates over 5 weeks: [2.5%, 2.8%, 3.1%, 2.9%, 3.5%]. What do you observe?",
+        "dataset_context": "Weekly conversion rate tracking"
+      },
+      "expected_output": {
+        "insights": [
+          "Overall upward trend with 40% relative improvement (2.5% to 3.5%)",
+          "Some fluctuation in week 4 but general trajectory is positive",
+          "Average conversion rate is 2.96%"
+        ],
+        "methodology": "Analyzed week-over-week changes and overall trend direction",
+        "recommendations": [
+          "Trend is positive - continue current optimization efforts",
+          "Investigate what drove the week 5 spike for replication",
+          "Minor fluctuations are normal, focus on overall trend"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["upward", "increasing", "improvement", "trend"]
+    },
+    {
+      "input": {
+        "query": "Compare male [170, 175, 180] and female [160, 165, 162] height averages. What's the difference?",
+        "dataset_context": "Height comparison by gender"
+      },
+      "expected_output": {
+        "insights": [
+          "Male average height is 175 cm",
+          "Female average height is 162.3 cm",
+          "Difference is approximately 12.7 cm (males taller on average)"
+        ],
+        "methodology": "Calculated mean heights for each group and computed the difference",
+        "recommendations": [
+          "The 13cm difference aligns with typical gender height differences",
+          "Both groups show consistent values within their ranges"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["difference", "average", "13", "higher"]
+    },
+    {
+      "input": {
+        "query": "Identify the most volatile metric: A (std=5, mean=100) or B (std=20, mean=100)?",
+        "dataset_context": "Comparing metric volatility"
+      },
+      "expected_output": {
+        "insights": [
+          "Metric B is significantly more volatile with 4x higher standard deviation",
+          "B's coefficient of variation (20%) vs A's (5%) shows greater relative variability",
+          "B has wider fluctuations around the mean"
+        ],
+        "methodology": "Compared standard deviations and calculated coefficients of variation",
+        "recommendations": [
+          "Metric B is more volatile and less predictable",
+          "If stability is desired, prefer metric A",
+          "Higher volatility in B may indicate greater sensitivity to external factors"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["volatile", "B", "standard deviation", "variability"]
+    },
+    {
+      "input": {
+        "query": "What percentile is the value 75 in this dataset: [50, 60, 70, 75, 80, 90, 100]?",
+        "dataset_context": "Percentile calculation"
+      },
+      "expected_output": {
+        "insights": [
+          "Value 75 is at the 50th percentile (median position)",
+          "Half the values are below 75 and half above",
+          "This represents the middle of the distribution"
+        ],
+        "methodology": "Identified position of 75 in ordered dataset and calculated percentile rank",
+        "recommendations": [
+          "75 is a typical middle value for this dataset",
+          "Values range from 50 to 100 with 75 as the center"
+        ],
+        "confidence_level": "high"
+      },
+      "keywords": ["percentile", "50", "median", "middle"]
+    },
+    {
+      "input": {
+        "query": "Recommend an appropriate sample size for a survey with 95% confidence level",
+        "dataset_context": "Survey planning for population research"
+      },
+      "expected_output": {
+        "insights": [
+          "For 95% confidence level, typical sample size is 300-400 for reasonable precision",
+          "Larger populations may require 384+ samples for ±5% margin of error",
+          "Sample size depends on population size and desired precision"
+        ],
+        "methodology": "Applied standard sample size formulas for 95% confidence level",
+        "recommendations": [
+          "Use 384 samples for large/unknown populations with ±5% margin of error",
+          "For smaller populations, use finite population correction",
+          "Increase sample size for greater precision or specific subgroup analysis"
+        ],
+        "confidence_level": "medium"
+      },
+      "keywords": ["sample", "size", "confidence", "300"]
+    }
+  ]
+}

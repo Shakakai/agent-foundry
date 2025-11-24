@@ -1,0 +1,394 @@
+{
+  "training": [
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "I forgot my password and can't log in"
+      },
+      "expected_output": {
+        "response": "I understand how frustrating it is not being able to access your account. I can help you reset your password. I'll send a password reset link to your registered email address. Please check your inbox and spam folder. The link will be valid for 24 hours. If you don't receive it within 5 minutes, let me know and I'll resend it.",
+        "response_type": "troubleshooting",
+        "follow_up_needed": true,
+        "suggested_actions": [
+          "Check your email inbox and spam folder",
+          "Click the password reset link",
+          "Create a new strong password",
+          "Try logging in with your new password"
+        ],
+        "internal_notes": "Password reset initiated. Monitor if user confirms receipt of email."
+      },
+      "keywords": ["password", "reset", "forgot", "email"]
+    },
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "My order hasn't arrived yet. Order number is ORD12345"
+      },
+      "expected_output": {
+        "response": "I apologize for the delay with your order. Let me check the status of order ORD12345 for you. According to our tracking system, your order is currently in transit and expected to arrive within 2-3 business days. I'll send you the tracking number via email so you can monitor its progress. Would you like me to check if expedited shipping is available?",
+        "response_type": "information",
+        "follow_up_needed": true,
+        "suggested_actions": [
+          "Check tracking information sent to your email",
+          "Monitor delivery progress online",
+          "Ensure someone is available to receive the package",
+          "Contact us if it doesn't arrive within 3 business days"
+        ],
+        "internal_notes": "Order ORD12345 checked. In transit, ETA 2-3 days. Sent tracking info."
+      },
+      "keywords": ["order", "tracking", "status", "delivery"]
+    },
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "I was charged twice for the same purchase!"
+      },
+      "expected_output": {
+        "response": "I sincerely apologize for this billing error. Being charged twice is absolutely unacceptable, and I'll resolve this immediately. I can see the duplicate charge in our system. I'm processing a refund for the duplicate amount right now. The refund will appear in your account within 3-5 business days. I'm also adding a note to prevent this from happening again. Is there anything else I can help you with today?",
+        "response_type": "apology",
+        "follow_up_needed": true,
+        "suggested_actions": [
+          "Monitor your account for the refund within 3-5 business days",
+          "Check your email for refund confirmation",
+          "Contact us if the refund doesn't appear within 5 business days"
+        ],
+        "internal_notes": "Duplicate charge identified and refund processed. High priority - customer satisfaction critical."
+      },
+      "keywords": ["refund", "duplicate", "charge", "billing"]
+    },
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "How do I change my account email address?"
+      },
+      "expected_output": {
+        "response": "I'd be happy to help you update your email address. Here's how to change it: 1) Log into your account, 2) Go to Account Settings, 3) Click on 'Email Preferences', 4) Enter your new email address, 5) You'll receive a verification email at the new address, 6) Click the verification link to confirm the change. For security reasons, you'll need to enter your current password to make this change. Let me know if you need any help with these steps!",
+        "response_type": "information",
+        "follow_up_needed": false,
+        "suggested_actions": [
+          "Log into your account",
+          "Navigate to Account Settings > Email Preferences",
+          "Enter and verify your new email address",
+          "Confirm the change via verification email"
+        ],
+        "internal_notes": "Provided email change instructions. Standard procedure."
+      },
+      "keywords": ["email", "account", "settings", "update"]
+    },
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "The app keeps crashing when I try to upload photos"
+      },
+      "expected_output": {
+        "response": "I'm sorry you're experiencing crashes when uploading photos. Let's troubleshoot this together. First, try these steps: 1) Clear the app cache (Settings > Apps > Our App > Clear Cache), 2) Check if you have the latest version of the app, 3) Ensure you have sufficient storage space on your device, 4) Try restarting your device. If the problem persists, please let me know your device model and OS version, and I'll investigate further. Are any error messages displayed when it crashes?",
+        "response_type": "troubleshooting",
+        "follow_up_needed": true,
+        "suggested_actions": [
+          "Clear app cache",
+          "Update to latest app version",
+          "Free up device storage space",
+          "Restart your device",
+          "Report back if issue persists with device details"
+        ],
+        "internal_notes": "App crash on photo upload. Provided standard troubleshooting. May need escalation if unresolved."
+      },
+      "keywords": ["crash", "app", "troubleshoot", "update"]
+    },
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "Can I cancel my subscription?"
+      },
+      "expected_output": {
+        "response": "Yes, you can cancel your subscription at any time. I'm sorry to see you go! Before we proceed, I want to make sure you know that you'll retain access until the end of your current billing period. To cancel: 1) Log into your account, 2) Go to Subscription Settings, 3) Click 'Cancel Subscription', 4) Follow the confirmation steps. You'll receive an email confirming the cancellation. May I ask if there's anything we could do to improve your experience?",
+        "response_type": "information",
+        "follow_up_needed": true,
+        "suggested_actions": [
+          "Consider if temporary pause would be better",
+          "Access Subscription Settings to cancel",
+          "Review cancellation confirmation email",
+          "Note that access continues until end of billing period"
+        ],
+        "internal_notes": "Cancellation inquiry. Provided instructions. Should gather feedback on cancellation reason."
+      },
+      "keywords": ["cancel", "subscription", "refund", "policy"]
+    },
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "I need help setting up my new device"
+      },
+      "expected_output": {
+        "response": "I'd be glad to help you set up your new device! Here's a step-by-step guide: 1) Unbox your device and check all components are included, 2) Connect the power adapter and turn it on, 3) Download our setup app from your device's app store, 4) Open the app and follow the on-screen instructions, 5) Connect to your WiFi network when prompted, 6) Create or sign into your account. The app will guide you through the rest. Do you have a specific step you need help with, or would you like me to walk you through the entire process?",
+        "response_type": "information",
+        "follow_up_needed": true,
+        "suggested_actions": [
+          "Verify all components are present",
+          "Download the setup app",
+          "Follow in-app setup wizard",
+          "Keep WiFi password ready",
+          "Contact support if you encounter any issues"
+        ],
+        "internal_notes": "New device setup assistance. Provided general instructions. Ready to provide detailed help if needed."
+      },
+      "keywords": ["setup", "install", "configure", "guide"]
+    },
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "Your service is down! This is unacceptable!"
+      },
+      "expected_output": {
+        "response": "I sincerely apologize for the service interruption you're experiencing. I completely understand your frustration - service reliability is our top priority. Let me check our system status immediately. I can see we're currently experiencing a temporary outage affecting some users. Our engineering team is actively working to resolve this and estimates service will be restored within the next 2 hours. I'll send you email updates on the progress. As an apology for this inconvenience, I'll add a service credit to your account. Thank you for your patience.",
+        "response_type": "apology",
+        "follow_up_needed": true,
+        "suggested_actions": [
+          "Monitor email for service restoration updates",
+          "Check our status page for real-time updates",
+          "Retry accessing the service in 2 hours",
+          "Contact us if issues persist after restoration"
+        ],
+        "internal_notes": "Service outage. Customer very frustrated. Applied service credit. Priority follow-up required."
+      },
+      "keywords": ["outage", "status", "apology", "service"]
+    },
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "How long does shipping typically take?"
+      },
+      "expected_output": {
+        "response": "Great question! Our standard shipping typically takes 5-7 business days from order placement. We also offer expedited options: Express Shipping (2-3 business days) and Overnight Shipping (next business day). Shipping times may vary based on your location and product availability. You'll receive a tracking number via email once your order ships, usually within 1-2 business days of ordering. Would you like to know about shipping costs or tracking options?",
+        "response_type": "information",
+        "follow_up_needed": false,
+        "suggested_actions": [
+          "Choose appropriate shipping option at checkout",
+          "Watch for shipping confirmation email",
+          "Use tracking number to monitor delivery"
+        ],
+        "internal_notes": "Standard shipping inquiry. Provided timeframes and options."
+      },
+      "keywords": ["shipping", "delivery", "time", "days"]
+    },
+    {
+      "input": {
+        "conversation_history": [
+          {"role": "user", "content": "I'm having an issue with my account"},
+          {"role": "assistant", "content": "I'd be happy to help with your account issue. Can you describe what's happening?"},
+          {"role": "user", "content": "I've tried everything and nothing works"}
+        ],
+        "user_message": "I'd like to speak with a manager about my issue"
+      },
+      "expected_output": {
+        "response": "I completely understand your frustration, and I want to ensure you get the help you need. I'm going to escalate this to our specialist team right away. They have deeper access to account systems and can provide more comprehensive assistance. A specialist will contact you within 1 hour via phone or email, whichever you prefer. In the meantime, I've documented all the details of your issue. Can you confirm the best way to reach you?",
+        "response_type": "escalation",
+        "follow_up_needed": true,
+        "suggested_actions": [
+          "Expect contact from specialist within 1 hour",
+          "Prepare any additional documentation about the issue",
+          "Keep your phone available if preferring phone contact"
+        ],
+        "internal_notes": "Escalated to specialist team. Customer requested manager. High priority. Follow-up required within 1 hour."
+      },
+      "keywords": ["escalate", "manager", "specialist", "supervisor"]
+    }
+  ],
+  "validation": [
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "I can't remember which email I used to register"
+      },
+      "expected_output": {
+        "response": "No problem, I can help you identify your account. Let me look this up using other information. Can you provide your full name and phone number associated with the account? Alternatively, if you've made any purchases, I can search by your billing address or order number. Once we locate your account, I can confirm the email address on file for you.",
+        "response_type": "troubleshooting",
+        "follow_up_needed": true,
+        "suggested_actions": [
+          "Provide full name and phone number",
+          "Have order number or billing address ready if available",
+          "Verify identity for account security"
+        ],
+        "internal_notes": "Account identification needed. Gathering verification information."
+      },
+      "keywords": ["account", "email", "identify", "recover"]
+    },
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "Do you offer student discounts?"
+      },
+      "expected_output": {
+        "response": "Yes, we do offer student discounts! Students get 15% off our standard plans. To qualify, you'll need to verify your student status through our partner SheerID. Here's how: 1) Visit our student discount page, 2) Click 'Verify Student Status', 3) Provide your school email address or upload proof of enrollment, 4) Once verified, you'll receive a discount code, 5) Apply the code at checkout. The discount applies for the length of your enrollment. Would you like me to send you the student verification link?",
+        "response_type": "information",
+        "follow_up_needed": false,
+        "suggested_actions": [
+          "Visit student discount verification page",
+          "Prepare school email or enrollment proof",
+          "Complete verification process",
+          "Apply discount code at checkout"
+        ],
+        "internal_notes": "Student discount inquiry. Provided verification process details."
+      },
+      "keywords": ["discount", "student", "pricing", "offer"]
+    },
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "My account seems to be locked"
+      },
+      "expected_output": {
+        "response": "I apologize for the inconvenience with your locked account. Accounts are typically locked for security reasons, such as multiple failed login attempts or suspicious activity. I can help unlock it for you. First, I need to verify your identity. Can you provide the email address associated with the account and answer a security question? Once verified, I'll unlock your account immediately and you can set a new password if needed. For future reference, accounts auto-lock after 5 failed login attempts.",
+        "response_type": "troubleshooting",
+        "follow_up_needed": true,
+        "suggested_actions": [
+          "Verify your identity with security questions",
+          "Reset password after account is unlocked",
+          "Enable two-factor authentication for added security",
+          "Use password manager to avoid future lockouts"
+        ],
+        "internal_notes": "Account locked. Initiating identity verification process."
+      },
+      "keywords": ["locked", "suspended", "unlock", "account"]
+    },
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "Can I return an item I bought last week?"
+      },
+      "expected_output": {
+        "response": "Yes, you can return items within 30 days of purchase for a full refund. Since you bought it last week, you're well within the return window. Here's our return process: 1) Log into your account and go to Order History, 2) Select the item you want to return, 3) Click 'Request Return', 4) Print the prepaid return label, 5) Package the item securely with original packaging if possible, 6) Drop it off at any shipping location. Once we receive and inspect the item, your refund will be processed within 5-7 business days. The item should be in original condition with tags attached.",
+        "response_type": "information",
+        "follow_up_needed": false,
+        "suggested_actions": [
+          "Initiate return request in your account",
+          "Print return shipping label",
+          "Package item with original packaging",
+          "Ship within 30-day return window"
+        ],
+        "internal_notes": "Return request within policy window. Provided standard return instructions."
+      },
+      "keywords": ["return", "refund", "policy", "exchange"]
+    },
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "The payment didn't go through. What should I do?"
+      },
+      "expected_output": {
+        "response": "I'm sorry you're having trouble with payment. Let's troubleshoot this together. Common reasons for payment failures include: incorrect card details, insufficient funds, expired card, or security blocks from your bank. Here's what to try: 1) Verify your card number, expiration date, and CVV are correct, 2) Check with your bank that the card has available credit, 3) Try a different payment method, 4) If your bank blocked it, they may need to approve the transaction. Would you like to try processing the payment again, or would you prefer to use a different payment method?",
+        "response_type": "troubleshooting",
+        "follow_up_needed": true,
+        "suggested_actions": [
+          "Verify all card details are correct",
+          "Contact your bank if needed",
+          "Try alternative payment method",
+          "Reattempt payment after verification"
+        ],
+        "internal_notes": "Payment failure. Provided troubleshooting steps. May need payment processor review."
+      },
+      "keywords": ["payment", "failed", "card", "retry"]
+    }
+  ],
+  "test": [
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "I need to update my billing address"
+      },
+      "expected_output": {
+        "response": "I can help you update your billing address. Here's how: 1) Log into your account, 2) Navigate to Account Settings > Billing Information, 3) Click 'Edit Address', 4) Enter your new billing address, 5) Click 'Save Changes'. The new address will be used for future billing and shipments. If you need to update the address for a pending order, let me know the order number and I can change it immediately before shipping. Would you also like to update your shipping address?",
+        "response_type": "information",
+        "follow_up_needed": false,
+        "suggested_actions": [
+          "Access billing settings in your account",
+          "Update address information",
+          "Verify changes are saved",
+          "Update shipping address if different"
+        ],
+        "internal_notes": "Billing address update request. Provided self-service instructions."
+      },
+      "keywords": ["billing", "address", "update", "account"]
+    },
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "Is there a way to pause my membership instead of canceling?"
+      },
+      "expected_output": {
+        "response": "Absolutely! We offer a membership pause option that might be perfect for you. You can pause your membership for up to 3 months without losing your account benefits or data. Here's how: 1) Log into your account, 2) Go to Subscription Settings, 3) Select 'Pause Membership', 4) Choose your pause duration (1-3 months), 5) Confirm the pause. Your membership will automatically resume after the pause period, or you can reactivate it anytime. You won't be charged during the pause. This is a great option if you need a temporary break but want to keep your account!",
+        "response_type": "information",
+        "follow_up_needed": false,
+        "suggested_actions": [
+          "Access subscription settings",
+          "Choose pause duration",
+          "Confirm pause (no charges during pause)",
+          "Resume anytime or wait for auto-resume"
+        ],
+        "internal_notes": "Membership pause inquiry. Retention opportunity - customer considering cancellation."
+      },
+      "keywords": ["pause", "membership", "suspend", "temporary"]
+    },
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "I received the wrong item in my order"
+      },
+      "expected_output": {
+        "response": "I sincerely apologize for sending you the wrong item. That's not the experience we want you to have. I'll make this right immediately. Here's what I'll do: 1) Send you the correct item with expedited shipping at no charge, 2) Email you a prepaid return label for the incorrect item, 3) Process a full refund once we receive the wrong item back. You can also keep the item if it's of similar or lesser value. The correct item should arrive within 2-3 business days. May I have your order number to get started?",
+        "response_type": "apology",
+        "follow_up_needed": true,
+        "suggested_actions": [
+          "Provide order number for verification",
+          "Watch for correct item with expedited shipping",
+          "Return wrong item using prepaid label",
+          "Confirm satisfaction when correct item arrives"
+        ],
+        "internal_notes": "Wrong item shipped. High priority resolution. Expedite correct item. Customer satisfaction critical."
+      },
+      "keywords": ["wrong", "item", "replacement", "return"]
+    },
+    {
+      "input": {
+        "conversation_history": [],
+        "user_message": "How can I export my data from your platform?"
+      },
+      "expected_output": {
+        "response": "You have the right to export your data at any time. Here's how to download your data: 1) Log into your account, 2) Go to Account Settings > Privacy & Data, 3) Click 'Export My Data', 4) Select what data you want to export (you can choose all or specific categories), 5) Click 'Request Export'. We'll prepare your data file (usually takes 24-48 hours) and email you a download link. The file will be in a standard format (JSON/CSV) that you can use with other services. The link is valid for 7 days. Is there a specific reason you're exporting your data?",
+        "response_type": "information",
+        "follow_up_needed": true,
+        "suggested_actions": [
+          "Access Privacy & Data settings",
+          "Request data export",
+          "Wait 24-48 hours for preparation",
+          "Download via emailed link within 7 days"
+        ],
+        "internal_notes": "Data export request. May indicate account closure. Monitor for retention opportunity."
+      },
+      "keywords": ["export", "data", "download", "backup"]
+    },
+    {
+      "input": {
+        "conversation_history": [
+          {"role": "user", "content": "My order keeps getting delayed"},
+          {"role": "assistant", "content": "I apologize for the delays. Let me check the status."},
+          {"role": "user", "content": "This is the second delay notification I've received"}
+        ],
+        "user_message": "This is my third time contacting support about the same issue!"
+      },
+      "expected_output": {
+        "response": "I am truly sorry for the repeated issues with your order and for making you contact us multiple times. This is absolutely unacceptable, and I understand your frustration completely. I'm escalating this to our operations manager immediately to get you answers and resolution today. I'm also processing a full refund of shipping charges and adding a 20% discount code for your next purchase as an apology. A manager will personally call you within 2 hours to provide a definitive solution. Can I confirm your best phone number? We're committed to making this right.",
+        "response_type": "escalation",
+        "follow_up_needed": true,
+        "suggested_actions": [
+          "Expect manager call within 2 hours",
+          "Shipping refund processing automatically",
+          "Discount code will be emailed",
+          "Direct contact information for future issues"
+        ],
+        "internal_notes": "URGENT: Third contact about same issue. Escalated to manager. Applied compensation. High-priority follow-up required within 2 hours. Customer at risk of churn."
+      },
+      "keywords": ["escalate", "frustration", "recurring", "apology"]
+    }
+  ]
+}

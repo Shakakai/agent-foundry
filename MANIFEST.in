@@ -1,0 +1,7 @@
+include README.md
+include LICENSE
+include pyproject.toml
+recursive-include agent_foundry *.py
+recursive-include examples *.py *.json
+recursive-include tests *.py
+include Makefile

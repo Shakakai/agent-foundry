@@ -1,0 +1,103 @@
+{
+  "training": [
+    {
+      "input": {
+        "message": "Hi! Can you help me with some math?"
+      },
+      "expected_output": {
+        "response": "Hello! I'd be happy to help you with math. What would you like to calculate?",
+        "calculation_performed": false,
+        "result": null
+      },
+      "keywords": ["help", "math"]
+    },
+    {
+      "input": {
+        "message": "What is 5 + 3?"
+      },
+      "expected_output": {
+        "response": "Let me calculate that for you. 5 + 3 equals 8!",
+        "calculation_performed": true,
+        "result": 8
+      },
+      "expected": 8,
+      "keywords": ["8"]
+    },
+    {
+      "input": {
+        "message": "Calculate 12 - 4"
+      },
+      "expected_output": {
+        "response": "I'll help you with that. 12 - 4 equals 8.",
+        "calculation_performed": true,
+        "result": 8
+      },
+      "expected": 8,
+      "keywords": ["8"]
+    },
+    {
+      "input": {
+        "message": "What is 7 times 6?"
+      },
+      "expected_output": {
+        "response": "Let me multiply that for you. 7 times 6 equals 42.",
+        "calculation_performed": true,
+        "result": 42
+      },
+      "expected": 42,
+      "keywords": ["42"]
+    },
+    {
+      "input": {
+        "message": "Divide 100 by 5"
+      },
+      "expected_output": {
+        "response": "Sure! 100 divided by 5 equals 20.",
+        "calculation_performed": true,
+        "result": 20
+      },
+      "expected": 20,
+      "keywords": ["20"]
+    }
+  ],
+  "validation": [
+    {
+      "input": {
+        "message": "What's 15 + 7?"
+      },
+      "expected_output": {
+        "response": "Let me add those numbers. 15 + 7 equals 22.",
+        "calculation_performed": true,
+        "result": 22
+      },
+      "expected": 22,
+      "keywords": ["22"]
+    },
+    {
+      "input": {
+        "message": "Can you calculate 9 * 8?"
+      },
+      "expected_output": {
+        "response": "Of course! 9 * 8 equals 72.",
+        "calculation_performed": true,
+        "result": 72
+      },
+      "expected": 72,
+      "keywords": ["72"]
+    }
+  ],
+  "test": [
+    {
+      "input": {
+        "message": "What is 2 to the power of 5?"
+      },
+      "expected_output": {
+        "response": "Let me calculate that. 2 to the power of 5 equals 32.",
+        "calculation_performed": true,
+        "result": 32
+      },
+      "expected": 32,
+      "keywords": ["32", "power"]
+    }
+  ]
+}
