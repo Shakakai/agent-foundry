@@ -12,3 +12,4 @@ wheels/
 # IDE and tool directories
 .claude/
 .logfire/
+.env
